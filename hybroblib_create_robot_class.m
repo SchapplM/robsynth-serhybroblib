@@ -52,7 +52,8 @@ end
 addpath(tpd);
 %% Klassen-Instanz initialisieren
 % Strukturinformationen über das Modell holen
-eval(sprintf('[v_mdh, sigma_mdh, mu_mdh, NL, NKP, NQJ, pkin_names] = %s%s_structural_kinematic_parameters();', Name, mdlsuffix));
+[v_mdh, sigma_mdh, mu_mdh, NL, NKP, NQJ, pkin_names] = ...
+  eval(sprintf('%s%s_structural_kinematic_parameters();', Name, mdlsuffix));
 NJ = length(v_mdh);
 
 % Dummy-Parameterstruktur erstellen
