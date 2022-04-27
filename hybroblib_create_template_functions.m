@@ -72,6 +72,8 @@ function_list_copy_hybrdyn = {};
 function_list_copy_robotics = {...
   {'kinematics', 'constr2.m'}, ...
   {'kinematics', 'constr2grad.m'}, ...
+  {'kinematics', 'constr3_trans.m'}, ...
+  {'kinematics', 'constr3grad_tq.m'}, ...
   {'kinematics', 'invkin_traj.m'}, ...
   {'kinematics', 'invkin_eulangresidual.m'}};
 
@@ -117,6 +119,9 @@ for i = 1:size(Names,1)
   % Definitionsdatei lesen
   def_file = fullfile(robopath, sprintf('matlabfcn_%s%s', Name_i, mdlsuffix_i), ...
     'robot_env.sh');
+  % Platzhalter für Belegung von Variable I_EE (nur für IK gebraucht und
+  % dort auch nicht zwingend notwendig)
+  I_EE = logical([1 1 1 1 1 1]);
   if ~exist(def_file, 'file')
     warning('%s existiert nicht. Überspringe.', def_file);
     continue;
@@ -143,7 +148,7 @@ for i = 1:size(Names,1)
   end
   subsexp_array{10,2} = 'VERSIONINFO';
   subsexp_array{10,3} = 'Generated in SerHybRobLib from template file';
-  
+  subsexp_array(11,1:3) = {'', 'Rob_I_EE', ['logical([', disp_array(I_EE(1:6),'%d'),'])']};
   % Kopiere alle Vorlagen-Funktionen an die Ziel-Orte und Ersetze die
   % Platzhalter-Ausdrücke
   if exist(fcn_dir, 'file')
@@ -159,8 +164,8 @@ for i = 1:size(Names,1)
     file1=fullfile(repopath, 'template_functions', ['robot_',tplf,'.template']);
     file2=fullfile(fcn_dir, [Name_i,mdlsuffix_i,'_',tplf]);
     % Ersetzungsausdruck für Dateinamen vorbereiten
-    subsexp_array{11,2} = 'FN';
-    [~,subsexp_array{11,3},~] = fileparts(file2);
+    subsexp_array{12,2} = 'FN';
+    [~,subsexp_array{12,3},~] = fileparts(file2);
     % Kopieren und Ausdrücke ersetzen
     if strcmp(copycommand, 'sed')
       % Variante für Linux: Vorlagen-Datei kopieren und anschließend

@@ -39,7 +39,6 @@ if exist(robopath, 'file')
   addpath(robopath);
 end
 % Pfad für gewünschte Modellimplementierung hinzufügen
-% Viergelenkkette
 apd = fullfile(robopath, sprintf('matlabfcn_%s%s',Name, mdlsuffix));
 if exist(apd, 'file')
   addpath(apd);
