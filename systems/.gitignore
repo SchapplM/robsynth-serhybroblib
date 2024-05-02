@@ -1,6 +1,9 @@
 *eulxyz*.m
 *jacobi*_[0-9]*_*.m
 *jacobiaD*
+*jacobigD_mdh_num*
+*jacobig_cutforce_mdh_num*
+*jacobig_mdh_num*
 *constr2*
 *mdp*traj*
 *regmin*traj*
