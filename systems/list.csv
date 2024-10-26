@@ -1,0 +1,4 @@
+Name;Modellierung;ActType;EE-Transformation (phi_N_E);;;EE-FG (Basis-KS);;;;;;;;
+;;;phix_NE;phiy_NE;phiz_NE;vx0;vy0;vz0;wx0;wy0;wz0;phix0;phiy0;phiz0
+palh1m2;TE;R;0;0;0;1;1;1;0;0;1;0;0;1
+palh3m2;TE;R;0;0;0;1;1;1;0;0;1;0;0;1
