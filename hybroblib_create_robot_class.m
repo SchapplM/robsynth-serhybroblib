@@ -23,13 +23,16 @@
 % Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2018-11
 % (C) Institut für mechatronische Systeme, Universität Hannover
 
-function RS = hybroblib_create_robot_class(Name, mdlsuffix, RobName)
+function [RS, PS] = hybroblib_create_robot_class(Name, mdlsuffix, RobName, only_mdh)
 
 if nargin < 2 || isempty(mdlsuffix)
   mdlsuffix = '';
 end
 if nargin < 3
   RobName = '';
+end
+if nargin < 4
+  only_mdh = false;
 end
 
 %% Initialisierung
@@ -171,6 +174,10 @@ if ~isempty(RobName) % Falls Name des parametrierten Modells gegeben
       PS.pkin(i) = pkin_table(I_table);
     end
   end
+end
+if only_mdh
+  RS = [];
+  return
 end
 %% Klasse initialisieren
 
