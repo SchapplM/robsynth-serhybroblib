@@ -2,10 +2,11 @@
 % they are outdated.
 %
 % Input:
-% Names [nx2 cell]
+% Names [nx2 cell] or [nx1 cell]
 %   Cell array with the names of the `n` robot models to check.
 %   Column 1: name of the system (palh1, fourbar1, ...)
 %   Column 2: modelling method (DE, TE, ...)
+%   With one column only, all modelling methods of that system are taken.
 %   Optional: if not given, all models are checked.
 % verbosity
 %   Amount of text output (0=off, 1=progress)
@@ -16,6 +17,7 @@
 % Examples:
 % hybroblib_update_template_functions({'palh3m2', 'TE'}, 1);
 % hybroblib_update_template_functions([{'palh3m2','TE'};{'palh1m2','TE'}]);
+% hybroblib_update_template_functions({'palh3m2'}, 1); % all of palh3m2
 %
 % See also: serroblib_update_template_functions.m,
 % hybroblib_create_template_functions.m
@@ -28,21 +30,11 @@ orig_state = warning('off', 'all'); % suppress warnings temporarily
 %% Check the input
 repopath = fileparts(which('hybroblib_path_init.m'));
 if nargin < 1 || isempty(Names)
-  % Collect all robots, the way create_template_functions does
-  Names = {};
-  roblist = dir(fullfile(repopath, 'systems'));
-  for i = 1:length(roblist)
-    if roblist(i).isdir == 0, continue; end
-    if roblist(i).name(1) == '.', continue; end
-    mfcndirlist = dir(fullfile(repopath, 'systems', roblist(i).name, 'matlabfcn_*'));
-    for j = 1:length(mfcndirlist)
-      mdlext = mfcndirlist(j).name(11+length(roblist(i).name):end);
-      if strcmp(mdlext, 'IC'), continue; end % no template functions for this
-      Names = [Names; {roblist(i).name, mdlext}]; %#ok<AGROW>
-    end
-  end
+  Names = expand_model_variants(repopath, {}); % all systems
+elseif size(Names,2) == 1
+  Names = expand_model_variants(repopath, Names); % all variants of these
 elseif size(Names,2) ~= 2
-  error('A cell array with two columns has to be given');
+  error('A cell array with one or two columns has to be given');
 end
 if nargin < 2
   verbosity = 0;
@@ -96,7 +88,15 @@ for i = 1:size(Names,1)
       mdlname = partab.('Name/lfdNr'){1};
     end
   end
-  RH = hybroblib_create_robot_class(Name, mdlsuffix_i, mdlname);
+  try
+    RH = hybroblib_create_robot_class(Name, mdlsuffix_i, mdlname);
+  catch err
+    % A model whose symbolic code was never generated completely cannot be
+    % initialised, and then has no template functions to update either
+    warning('%s%s could not be initialised: %s', Name, mdlsuffix_i, ...
+      err.message);
+    continue
+  end
   if isempty(mdlname)
     % Random parameter values, otherwise NaN errors mask the syntax errors
     RH.gen_testsettings(true, true);
@@ -181,6 +181,34 @@ for i = 1:size(Names,1)
   end % kk (files)
 end % i (robot models)
 warning(orig_state);
+end
+
+function Names = expand_model_variants(repopath, systems)
+% List the modelling methods of the given systems as an nx2 cell array, or
+% those of every system if none are given. The folder name has to start with
+% "matlabfcn_" and the system name: a system folder may hold the functions of
+% a differently named model (systems/fourbarpris5_2loops), which does not
+% belong to it. IC is left out, it has no template functions.
+if isempty(systems)
+  systems = {};
+  roblist = dir(fullfile(repopath, 'systems'));
+  for i = 1:length(roblist)
+    if roblist(i).isdir == 0, continue; end
+    if roblist(i).name(1) == '.', continue; end
+    systems = [systems; {roblist(i).name}]; %#ok<AGROW>
+  end
+end
+Names = {};
+for i = 1:length(systems)
+  sysdir = fullfile(repopath, 'systems', systems{i});
+  mfcndirlist = dir(fullfile(sysdir, ['matlabfcn_', systems{i}, '*']));
+  for j = 1:length(mfcndirlist)
+    if mfcndirlist(j).isdir == 0, continue; end
+    mdlext = mfcndirlist(j).name(11+length(systems{i}):end);
+    if strcmp(mdlext, 'IC'), continue; end
+    Names = [Names; {systems{i}, mdlext}]; %#ok<AGROW>
+  end
+end
 end
 
 function tf = expected_numeric_error(err)

@@ -25,6 +25,8 @@ if isempty(which('serroblib_path_init.m'))
 end
 
 %% Modelle initialisieren
+% Run against up-to-date template functions, not a stale generated version.
+hybroblib_update_template_functions({'palh1m1'; 'palh2m1'; 'palh2m2'; 'palh3m1'}, 1);
 % Typ des seriellen Roboters auswählen (5FG-Palettierroboter)
 SName='S5RRRRR1';
 RS(1) = serroblib_create_robot_class(SName);

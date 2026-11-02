@@ -16,6 +16,8 @@ clear
 clc
 
 %% Definition der Roboterklassen
+% Run against up-to-date template functions, not a stale generated version.
+hybroblib_update_template_functions({'fourbar1turn'}, 1);
 RS_TE = hybroblib_create_robot_class('fourbar1turn', 'TE', 'fourbar1turnBsp1');
 RS_DE1 = hybroblib_create_robot_class('fourbar1turn', 'DE1', 'fourbar1turnBsp1');
 RS_DE2 = hybroblib_create_robot_class('fourbar1turn', 'DE2', 'fourbar1turnBsp1');

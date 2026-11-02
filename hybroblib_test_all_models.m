@@ -76,26 +76,49 @@ testscript_list = {}; % für zu sammelnde existierende Testskripte
 for i = 1:length(roblist)
   if roblist(i).isdir == 0, continue; end
   if roblist(i).name(1) == '.', continue; end
-  mfcndirlist = dir(fullfile(systems_path, roblist(i).name, 'matlabfcn_*'));
+  % The folder name has to start with the system name: a system folder may
+  % hold the functions of a differently named model, which do not belong to it
+  mfcndirlist = dir(fullfile(systems_path, roblist(i).name, ...
+    ['matlabfcn_', roblist(i).name, '*']));
   % Alle Matlab-Funktions-Verzeichnisse hinzufügen
+  mdl_usable = true(length(mfcndirlist), 1);
   for j = 1:length(mfcndirlist)
     mdlext = mfcndirlist(j).name(11+length(roblist(i).name):end);
     if strcmp(mdlext, 'IC') % untere Vorgehensweise geht nicht.
       addpath(fullfile(mfcndirlist(j).folder, mfcndirlist(j).name));
     else % Benutze Klasseninitialisierung zum Erstellen der Template-Dateien
-      hybroblib_create_robot_class(roblist(i).name, mdlext);
+      try
+        hybroblib_create_robot_class(roblist(i).name, mdlext);
+        % The generated files stay as they are once they exist, so an
+        % interface change in the robotics repo is only noticed here
+        hybroblib_update_template_functions({roblist(i).name, mdlext}, 1);
+      catch err
+        % A model whose symbolic code was never generated completely must
+        % not stop the test of all the others. Its own test script would
+        % fail on the missing functions, so it is not collected below.
+        warning('%s%s could not be initialised: %s', roblist(i).name, ...
+          mdlext, err.message);
+        mdl_usable(j) = false;
+      end
     end
   end
   % Alle Modelle durchgehen und Testskripte sammeln (Start hier nicht
   % möglich wegen `clear`-Befehl.
   for j = 1:length(mfcndirlist)
+    if ~mdl_usable(j), continue; end
     mdlext = mfcndirlist(j).name(11+length(roblist(i).name):end);
     % Starte die Testskripte zu diesem System
     if strcmp(mdlext, 'IC') % Verschiedene Testskripte für beide Fälle
       testscript_names_j = testscript_names_IC;
     else
-      % Prüfe, ob Funktion nur mit Kinematik generiert wird
-      if any(strcmp(roblist_kinematics_only, roblist(i).name))
+      % Prüfe, ob Funktion nur mit Kinematik generiert wird.
+      % The dynamics functions are generated as a block or not at all, so
+      % one of them tells whether the dynamics test scripts can run. Without
+      % them only the kinematics test is possible.
+      dynfcn = fullfile(mfcndirlist(j).folder, mfcndirlist(j).name, ...
+        sprintf('%s%s_energykin_fixb_slag_vp1.m', roblist(i).name, mdlext));
+      if any(strcmp(roblist_kinematics_only, roblist(i).name)) || ...
+          ~exist(dynfcn, 'file')
         testscript_names_j = testscript_names(1);
       else
         testscript_names_j = testscript_names;

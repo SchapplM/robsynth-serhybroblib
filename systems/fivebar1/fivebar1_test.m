@@ -12,6 +12,8 @@ clear
 clc
 
 %% Definition der Roboterklasse
+% Run against up-to-date template functions, not a stale generated version.
+hybroblib_update_template_functions({'fivebar1'}, 1);
 RS = hybroblib_create_robot_class('fivebar1', 'TE', 'fivebar1Bsp1');
 
 %% End-Effektor definieren

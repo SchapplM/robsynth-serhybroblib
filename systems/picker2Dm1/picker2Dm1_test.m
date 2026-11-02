@@ -13,6 +13,8 @@ clear
 clc
 
 %% Definition der Roboterklassen
+% Run against up-to-date template functions, not a stale generated version.
+hybroblib_update_template_functions({'picker2Dm1'}, 1);
 RS = hybroblib_create_robot_class('picker2Dm1', 'TE', 'TSR2040');
 RS_DE1 = hybroblib_create_robot_class('picker2Dm1', 'DE1', 'TSR2040');
 RS_DE2 = hybroblib_create_robot_class('picker2Dm1', 'DE2', 'TSR2040');

@@ -13,6 +13,8 @@ clear
 clc
 
 %% Definition der Roboterklasse
+% Run against up-to-date template functions, not a stale generated version.
+hybroblib_update_template_functions({'hybBKplanar'}, 1);
 RS = hybroblib_create_robot_class('hybBKplanar', '', 'hybBKplanarBsp1');
 % RS.update_mdh([1;2;3;2;4])
 
