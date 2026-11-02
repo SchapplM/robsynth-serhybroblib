@@ -77,6 +77,7 @@ Benutzung der Datenbank:
 
 * `hybroblib_create_robot_class.m`: Instanz einer Matlab-Klasse für einen Roboter erstellen, damit sind dann weitere Berechnungen mit dem Modell des Roboters möglich
 * `hybroblib_create_template_functions.m`: Funktionsdateien aus Vorlagen erstellen, für die nicht direkt symbolische Berechnungen notwendig sind (z.B. gradientenbasierte inverse Kinematik).
+* `hybroblib_update_template_functions.m`: Update the template functions to the newest version. They are generated once and are not refreshed afterwards, so an interface change in the robotics repository stays unnoticed until the compiled function rejects the call. The version stated in the template is the reference; an outdated file is regenerated and recompiled.
 
 ### Übersichtsdateien
 
