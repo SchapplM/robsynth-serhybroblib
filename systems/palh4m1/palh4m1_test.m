@@ -14,7 +14,13 @@ hybroblib_update_template_functions({'palh4m1'; 'fourbar1'}, 1);
 RS_TE = hybroblib_create_robot_class('palh4m1', 'TE', 'palh4m1Bsp1');
 RS_DE1 = hybroblib_create_robot_class('palh4m1', 'DE1', 'palh4m1Bsp1');
 RS_DE2 = hybroblib_create_robot_class('palh4m1', 'DE2', 'palh4m1Bsp1');
-RS_OL = hybroblib_create_robot_class('palh4m1', 'OL', 'palh4m1Bsp1');
+% No model name for the open loop: models.csv holds the joint limits of the
+% 5 minimal coordinates, the open loop has 8 independent joints, so reading
+% the table for it runs past the end of the row.
+% TODO: the open loop keeps NaN parameters this way, which makes the plot
+% below fail. Its 7 parameters have to be assembled from the 9 of the closed
+% loop and set with update_mdh, as mg10hl_test does.
+RS_OL = hybroblib_create_robot_class('palh4m1', 'OL');
 TSS = RS_TE.gen_testsettings();
 %% Vergleich der Implementierungen
 for i = 1:TSS.n

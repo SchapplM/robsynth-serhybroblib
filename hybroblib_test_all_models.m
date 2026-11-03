@@ -51,6 +51,10 @@ run(fullfile(systems_path, 'picker2Dm1', 'picker2Dm1_test.m')); close all;
 systems_path = fullfile(fileparts(which('hybroblib_path_init.m')), 'systems');
 run(fullfile(systems_path, 'picker2Dm2', 'picker2Dm2_test.m')); close all;
 
+%% Heavy-duty robot with two closed chains
+systems_path = fullfile(fileparts(which('hybroblib_path_init.m')), 'systems');
+run(fullfile(systems_path, 'mg10hl', 'mg10hl_test.m')); close all;
+
 %% Beinketten für hybride PKM
 % Aus MA Brünger
 systems_path = fullfile(fileparts(which('hybroblib_path_init.m')), 'systems');
