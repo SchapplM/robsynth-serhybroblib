@@ -77,6 +77,16 @@ for i = 1:size(Names,1)
       'in the tpl folder %s)\n'], i, size(Names,1), Name, mdlsuffix_i, ...
       length(mexfilelist), length(mfilelist), tpl_dir);
   end
+  % A file deleted by hand is not in the list above, so none of the probes
+  % would ask for it. Compare against the templates instead and let
+  % create_template_functions fill only what is missing.
+  if any_file_missing(repopath, tpl_dir, Name, mdlsuffix_i)
+    if verbosity
+      fprintf('%s%s: a generated file is missing, creating it\n', Name, ...
+        mdlsuffix_i);
+    end
+    hybroblib_create_template_functions({Name, mdlsuffix_i}, true, false);
+  end
   %% Initialise the Matlab class and switch it to the m functions
   % Hybrid robots are not computable for arbitrary dimensions (kinematic
   % constraints), so a stored model's parameters are used if available.
@@ -181,6 +191,21 @@ for i = 1:size(Names,1)
   end % kk (files)
 end % i (robot models)
 warning(orig_state);
+end
+
+function tf = any_file_missing(repopath, tpl_dir, Name, mdlsuffix)
+% True if a template has no generated counterpart in the tpl folder. A
+% template that cannot be generated for this model is deleted again by
+% create_template_functions, so such a model is checked on every call.
+tf = false;
+tpllist = dir(fullfile(repopath, 'template_functions', '*.template'));
+for i = 1:length(tpllist)
+  fcnname = strrep(tpllist(i).name(7:end), '.template', ''); % no robot_, no ext
+  if ~exist(fullfile(tpl_dir, [Name, mdlsuffix, '_', fcnname]), 'file')
+    tf = true;
+    return
+  end
+end
 end
 
 function Names = expand_model_variants(repopath, systems)

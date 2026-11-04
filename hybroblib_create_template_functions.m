@@ -37,7 +37,10 @@ if nargin < 1 || isempty(Names)
   for i = 1:length(roblist)
     if roblist(i).isdir == 0, continue; end
     if roblist(i).name(1) == '.', continue; end
-    mfcndirlist = dir(fullfile(repopath, 'systems', roblist(i).name, 'matlabfcn_*'));
+    % The folder name has to start with the system name: a system folder may
+    % hold the functions of a differently named model, which do not belong to it
+    mfcndirlist = dir(fullfile(repopath, 'systems', roblist(i).name, ...
+      ['matlabfcn_', roblist(i).name, '*']));
     for j = 1:length(mfcndirlist)
       mdlext = mfcndirlist(j).name(11+length(roblist(i).name):end);
       if strcmp(mdlext, 'IC'), continue; end % Hierfür keine Template-Funktionen definiert
@@ -100,8 +103,12 @@ if isempty(rtp)
 end
 for tmp = function_list_copy_robotics
   tplf = tmp{1};
-  copyfile(fullfile(rtp, tplf{1}, ['robot_',tplf{2},'.template']), ...
-           fullfile(repopath, 'template_functions') );
+  srcfile = fullfile(rtp, tplf{1}, ['robot_',tplf{2},'.template']);
+  if ~exist(srcfile, 'file')
+    error(['Zu kopierende Vorlagendatei %s existiert nicht. Vermutlich ', ...
+      'Versionen der Repos nicht kompatibel'], srcfile);
+  end
+  copyfile(srcfile, fullfile(repopath, 'template_functions') );
 end
 
 % Generiere die Liste der Vorlagen-Funktionen aus den tatsächlich
@@ -155,18 +162,16 @@ for i = 1:size(Names,1)
   subsexp_array(11,1:3) = {'', 'Rob_I_EE', ['logical([', disp_array(I_EE(1:6),'%d'),'])']};
   % Kopiere alle Vorlagen-Funktionen an die Ziel-Orte und Ersetze die
   % Platzhalter-Ausdrücke
-  if exist(fcn_dir, 'file')
-    if skip_existing
-      continue % Ordner existiert schon. Überspringe.
-    end
-  else
-    mkdir(fcn_dir);  % Ordner existiert noch nicht. Neu erstellen.
-  end
+  mkdirs(fcn_dir); % Ordner existiert noch nicht. Neu erstellen.
   cd(fcn_dir); % In Ordner wechseln für kürzeren sed-Befehl (und zum Finden der Dateien)
+  num_files_written = 0;
   for tmp = function_list
     tplf = tmp{1};
     file1=fullfile(repopath, 'template_functions', ['robot_',tplf,'.template']);
     file2=fullfile(fcn_dir, [Name_i,mdlsuffix_i,'_',tplf]);
+    if skip_existing && exist(file2, 'file')
+      continue % Keine Datei erzeugen
+    end
     % Ersetzungsausdruck für Dateinamen vorbereiten
     subsexp_array{12,2} = 'FN';
     [~,subsexp_array{12,3},~] = fileparts(file2);
@@ -216,9 +221,12 @@ for i = 1:size(Names,1)
       fprintf('%d/%d: Datei %s konnte nicht erzeugt werden (Einige Variablen nicht definiert)\n', ...
         i, size(Names,1), tplf);
       delete(file2);
+      continue;
     end
+    num_files_written = num_files_written + 1;
   end
-  fprintf('%d/%d: Vorlagen-Funktionen für %s erstellt (%s).\n', i, size(Names,1), Name_i, mdlsuffix_i);
+  fprintf('%d/%d: Vorlagen-Funktionen für %s erstellt (%s, %d/%d).\n', i, ...
+    size(Names,1), Name_i, mdlsuffix_i, num_files_written, length(function_list));
   
   % Testen: Kompilieren aller Funktionen im Zielordner
   if mex_results
