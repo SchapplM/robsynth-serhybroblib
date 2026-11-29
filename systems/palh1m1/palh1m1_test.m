@@ -6,7 +6,7 @@
 % * Modell sieht plausibel aus
 
 % Quelle:
-% * https://www.motoman.com/industrial-robots/mpl800-ii
+% * https://www.yaskawa.eu.com/products/robots/palletizing/productdetail/product/mpl800ii_744
 % * Quelle des Modells: [Bejaoui2018_S749]
 % * Vergleich der Implementierungen für diesen Roboter: TE, DE1, DE2
 %   Powerpoint-Präsentation der Publikation

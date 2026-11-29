@@ -7,7 +7,7 @@
 % * Unterschiedliche Implementierungen haben gleiches Ergebnis
 
 % Quelle:
-% * https://www.motoman.com/industrial-robots/mpl800-ii
+% * https://www.yaskawa.eu.com/products/robots/palletizing/productdetail/product/mpl800ii_744
 % * Vergleich der Implementierungen für diesen Roboter:
 %   Powerpoint-Präsentation der Publikation
 %   "Kinematics and Dynamics Model via Explicit Direct and Trigonometric

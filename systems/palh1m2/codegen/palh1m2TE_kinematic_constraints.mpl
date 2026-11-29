@@ -6,7 +6,7 @@
 # 
 # palh1m2TE -> MPL800 II-Yaskawa, modellierung der Zwangsbedingungen mit Ausdrücken für trigonometrische Elimination
 # kinematic_constraint -> Kinematische Zwangsbedingungen
-# Datenblatt des Roboters unter :   https://www.motoman.com/industrial-robots/mpl800-ii
+# Datenblatt des Roboters unter :   https://www.yaskawa.eu.com/products/robots/palletizing/productdetail/product/mpl800ii_744
 # Voraussetzung
 # Parallelogram muss mit der Toolbox berechnet worden sein (Arbeitsblatt "fourbar2TE_kinematic_constraints.mw")
 # Quelle
