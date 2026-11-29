@@ -193,7 +193,7 @@ Dieser Palettierroboter hat vier kartesische FG (drei Translationen, eine Rotati
 
 Diese Kinematik wird u.a. in den folgenden realen Robotern eingesetzt:
 
-* [Yaskawa MPL 800](https://www.motoman.com/industrial-robots/mpl800-ii) und [MPL500](https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/mpl-series)
+* [Yaskawa MPL 800](https://www.yaskawa.eu.com/products/robots/palletizing/productdetail/product/mpl800ii_744) und [MPL500](https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/mpl-series)
 
 ### Palettierroboter mit zwei Parallelogrammen <a name="system_palh3"></a> 
 

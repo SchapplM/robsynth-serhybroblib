@@ -1,4 +1,4 @@
 Name/lfdNr;Name2;Langname;Kinematik-Parameter;;;;;;Minimalkoordinate qJ1;;;;;Minimalkoordinate qJ2;;;;;Minimalkoordinate qJ3;;;;;Minimalkoordinate qJ4;;;;;Allgemein;;
 ;;;pkin 1;pkin 2;pkin 3;pkin 4;pkin5;pkin6;qmin;qmax;vmax;VZ;just;qmin;qmax;vmax;VZ;just;qmin;qmax;vmax;VZ;just;qmin;qmax;vmax;VZ;just;Nenn-Traglast;Masse;EELink
 ;;;a2;a3;a4;a5;d1;d5;;;;;;;;;;;;;;;;;;;;;;;
-palh1m2KR1;KUKA;KR 240 R3200 PA;0.35;1.35;1.22;0.28;0.675;-0.25;-3.2289;3.2289;1.8326;1;0;-2.4435;-0.0873;1.7628;1;0;0;2.7053;1.8675;1;0;-6.1087;6.1087;4.2237;1;0;240;1103;5
+palh2m1YR1;Yaskawa;MOTOMAN MPL800 II;0.27;1.25;1.4;0.25;0.88;-0.3;-3.14159265358979;3.14159265358979;1.13446401379631;1;0;-2.35619449019234;0;1.13446401379631;1;-1.5707963267949;-0.270526034059121;4.45058959258554;2.26892802759263;1;1.5707963267949;-6.28318530717959;6.28318530717959;2.18166156499291;1;0;800;2550;5

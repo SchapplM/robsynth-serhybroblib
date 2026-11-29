@@ -93,7 +93,7 @@
 </Font></Text-field><Text-field style="Normal" layout="Normal"><Font encoding="UTF-8">Die kinematischen Zwangsbedingungen werden als Ersetzungsausdruck f\303\274r die abh\303\244ngigen Winkel aufgestellt.</Font>
 
 <Font encoding="UTF-8">palh1m2TE -&gt; MPL800 II-Yaskawa, modellierung der Zwangsbedingungen mit Ausdr\303\274cken f\303\274r trigonometrische Elimination
-</Font>kinematic_constraint -&gt; Kinematische Zwangsbedingungen</Text-field><Text-field style="Normal" layout="Normal"><Font size="20" bold="true">Datenblatt des Roboters </Font>unter :<Font size="14">   https://www.motoman.com/industrial-robots/mpl800-ii</Font><Font size="28" style="Text" bold="true">
+</Font>kinematic_constraint -&gt; Kinematische Zwangsbedingungen</Text-field><Text-field style="Normal" layout="Normal"><Font size="20" bold="true">Datenblatt des Roboters </Font>unter :<Font size="14">   https://www.yaskawa.eu.com/products/robots/palletizing/productdetail/product/mpl800ii_744</Font><Font size="28" style="Text" bold="true">
 </Font><Font size="24" style="Text" bold="true">Voraussetzung</Font><Font style="Text">
 Parallelogram muss mit der Toolbox berechnet worden sein (Arbeitsblatt &quot;fourbar2TE_kinematic_constraints.mw&quot;)</Font></Text-field><Text-field style="Normal" layout="Normal"><Font size="22" style="Heading 2">Quelle</Font></Text-field><Text-field style="Normal" layout="Normal"><Font encoding="UTF-8">SA Bejaoui: Bejaoui2018_S749; &quot;Modellierung kinematischer Zwangsbedingungen f\303\274r hybride serielle Roboter mit planaren Parallelmechanismen&quot;</Font></Text-field>
 </Input>
