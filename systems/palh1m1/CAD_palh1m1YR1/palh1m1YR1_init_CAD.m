@@ -37,8 +37,8 @@ if isempty(repopath)
 end
 CAD_basepath = fullfile(repopath, 'Yaskawa', 'MPL800');
 if ~exist(fullfile(CAD_basepath, 'MPL800II_S_AXIS.stl'), 'file')
-  warning(['STL files of the MPL800 II not found in %s. Branch ', ...
-    'YaskawaMPL800 of robmdlbib-cad checked out?'], CAD_basepath);
+  warning(['STL files of the MPL800 II not found in %s. ', ...
+    'robmdlbib-cad not up to date?'], CAD_basepath);
   return
 end
 if RS.NQJ ~= 4

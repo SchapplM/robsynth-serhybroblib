@@ -3,8 +3,7 @@
 % The CAD parts have to take the same poses as for palh1m1YR1, whose CAD
 % model is checked visually in palh1m1_CAD_test.m. Compared for the
 % models TE, DE1 and DE2 in random poses. Needs the repository
-% robmdlbib-cad (branch YaskawaMPL800) on the MATLAB path. Nothing is
-% saved.
+% robmdlbib-cad (Yaskawa/MPL800) on the MATLAB path. Nothing is saved.
 
 % Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2026-11
 % (C) Institut für Mechatronische Systeme, Leibniz Universität Hannover

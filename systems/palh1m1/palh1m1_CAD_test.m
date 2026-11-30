@@ -1,7 +1,7 @@
 % Zeichne das CAD-Modell des Roboters Yaskawa MPL-800
 %
-% The STL files come from the repository robmdlbib-cad (branch
-% YaskawaMPL800), which has to be on the MATLAB path. They are added to
+% The STL files come from the repository robmdlbib-cad (Yaskawa/MPL800),
+% which has to be on the MATLAB path. They are added to
 % the robot class by CAD_palh1m1YR1/palh1m1YR1_init_CAD.m when the class
 % is created. Only the animation is saved, as mp4 in a temporary folder,
 % which is printed at the end.
