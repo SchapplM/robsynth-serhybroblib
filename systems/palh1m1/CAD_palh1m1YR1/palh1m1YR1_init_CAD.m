@@ -7,10 +7,17 @@
 % pivot axes of the same model, so that all body frames at qJ = 0 lie on
 % the pivots of the CAD parts (upper arm vertical, forearm horizontal).
 %
+% Also used for palh1m2YR1 (palh1m2YR1_init_CAD.m): palh1m2 has the same
+% open tree and body frames as palh1m1 (codegen/robot_env_*OL).
+%
 % Input:
 % RS
-%   Instance of the robot class SerRob for palh1m1 with the parameters
-%   palh1m1YR1 (from hybroblib_create_robot_class)
+%   Instance of the robot class SerRob for palh1m1 or palh1m2 with the
+%   parameters palh1m1YR1 or palh1m2YR1 (hybroblib_create_robot_class)
+% Name
+%   Name of the model (e.g. palh1m1TE); not used
+% RobName
+%   Name of the parameter set (palh1m1YR1 or palh1m2YR1), for messages
 %
 % Output:
 % RS
@@ -21,11 +28,11 @@
 % Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2026-11
 % (C) Institut für Mechatronische Systeme, Leibniz Universität Hannover
 
-function RS = palh1m1YR1_init_CAD(RS, ~, ~)
+function RS = palh1m1YR1_init_CAD(RS, ~, RobName)
 repopath = fileparts(which('robmdlbib_cad_path_init.m'));
 if isempty(repopath)
   warning(['Repository robmdlbib-cad is not on the MATLAB path. ', ...
-    'No CAD model for palh1m1YR1.']);
+    'No CAD model for %s.'], RobName);
   return
 end
 CAD_basepath = fullfile(repopath, 'Yaskawa', 'MPL800');
@@ -36,7 +43,7 @@ if ~exist(fullfile(CAD_basepath, 'MPL800II_S_AXIS.stl'), 'file')
 end
 if RS.NQJ ~= 4
   % The home pose is only known in the four actuated joint coordinates
-  warning('CAD model of palh1m1YR1 only for the models TE, DE1, DE2');
+  warning('CAD model of %s only for the models TE, DE1, DE2', RobName);
   return
 end
 % STL file (part name in the STEP model) and body of the model (0 = base).
