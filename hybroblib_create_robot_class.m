@@ -200,4 +200,16 @@ RS.descr = descr;
 RS.I_EElink = value_EElink;
 
 %% CAD-Modelle initialisieren, falls vorhanden
-% TODO: Anpassung an neues Repo mit CAD-Modelldateien
+% As in serroblib_create_robot_class: CAD_<RobName>/<RobName>_init_CAD.m
+% in the folder of the system. The STL files are not in this repo; the
+% init script loads them (e.g. from robmdlbib-cad).
+if ~isempty(RobName)
+  cadinidat = fullfile(robopath, sprintf('CAD_%s', RobName), ...
+    sprintf('%s_init_CAD.m', RobName));
+  if exist(cadinidat, 'file')
+    [p, f] = fileparts(cadinidat);
+    addpath(p);
+    RS = feval(f, RS, Name, RobName);
+    rmpath(p);
+  end
+end
