@@ -22,6 +22,8 @@ The Matlab test scripts of the robot models require the following toolboxes, who
 * Geometry toolbox: [GitHub](https://github.com/SchapplM/robotics-dep-geometry), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/geometrie-toolbox)
 * Trajectory toolbox: [GitHub](https://github.com/SchapplM/robotics-dep-traj), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/trajektorien-toolbox)
 * Robotics toolbox: [GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox) 
+* Maple toolbox for dynamics of robots: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
+  * Always needed for creating the template functions, also without Maple
 
 The following steps are necessary to generate the models with Maple:
 * Set up the model-generation toolbox: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
@@ -39,6 +41,8 @@ The folder `systems` contains subfolders with system models of different robots:
 * systems/palh2m1
 * ...
 
+Each of these folders contains the folders `matlabfcn_...` with the generated Matlab functions and `codegen` with the input for the code generation, a test script `..._test.m` and the file `models.csv` with parameters.
+
 For each of the robots there are different implementations of the kinematic constraints in a further subfolder. The kind of implementation is appended to the robot name as an abbreviation:
 
 * ...IC (derivation of the dynamics with implicit constraint equations and projection of the full dynamics onto the minimal coordinates, "implicit constraints")
@@ -46,7 +50,7 @@ For each of the robots there are different implementations of the kinematic cons
 * ...DE1 (derivation of the dynamics in minimal coordinates by direct elimination of the dependent coordinates)
 * ...DE2 (derivation as in DE1, but the minimal coordinates are only substituted after trigonometric addition theorems have been applied for parallel rotation axes)
 
-The approaches are described in [SchapplerLilHad2019](#quellen) and in the documentation of the HybrDyn repository ([GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)). The dynamics is generally derived with the Lagrange equations of the second kind.
+The approaches are described in [SchapplerLilHad2019](#quellen) and in the documentation of the repository of the Maple toolbox ([GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)). The dynamics is generally derived with the Lagrange equations of the second kind.
 
 ### Test functions
 
@@ -58,18 +62,18 @@ The script `hybroblib_test_all_models.m` calls all test functions one after the 
 The complete code generation for all robots is started with `hybroblib_codegen_all_models.sh`. A single robot can be selected by modifying this script.
 
 For each robot model there is a subfolder `codegen` with manually created definitions and derivations of the kinematic constraints. For each robot there are the Bash scripts
-* `prepare_maple_repo.sh` for copying the definition files to the toolbox `HybrDyn`,
-* `generate_maple_code.sh` for generating the code in the HybrDyn toolbox for all implementations,
+* `prepare_maple_repo.sh` for copying the definition files to the Maple toolbox,
+* `generate_maple_code.sh` for generating the code in the Maple toolbox for all implementations,
 * `copy_generated_code.sh` for copying the generated code back to this database.
 
 The code only has to be generated when a model is changed or created, because the resulting Matlab functions are checked in to this repository.
 
-For each robot, a file `...kinematic_parameter_values.m` and `...kinematic_constraints_matlab.m` is stored. They only serve to run the test functions in the HybrDyn repository automatically.
+For each robot, a file `...kinematic_parameter_values.m` and `...kinematic_constraints_matlab.m` is stored. They only serve to run the test functions in the repository of the Maple toolbox automatically.
 
 For each robot there are two definition files `robot_env_...` with the ending OL ("open loop", without kinematic constraints) and CL ("closed loop", with inserted minimal coordinates for eliminating the constraints). The copy script `prepare_maple_repo.sh` adapts these files to the specific implementations, so that the information is stored in only one place.
 The definition file with the ending IC ("implicit constraints") generates the dynamics of the closed structure from the open structure with the implicitly defined kinematic constraints.
 
-The Maple worksheets `...TE_kinematic_constraints.mw`, `...DE_kinematic_constraints.mw` and `...IC_kinematic_constraints_implicit.mw` contain definitions of the respective kinematic constraints. The files of the same name with the ending `.mpl` contain a copy of the code (exported in Maple) and are copied to the HybrDyn repository. For the structure of the files, see the documentation of the HybrDyn repository ([GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)).
+The Maple worksheets `...TE_kinematic_constraints.mw`, `...DE_kinematic_constraints.mw` and `...IC_kinematic_constraints_implicit.mw` contain definitions of the respective kinematic constraints. The files of the same name with the ending `.mpl` contain a copy of the code (exported in Maple) and are copied to the repository of the Maple toolbox. For the structure of the files, see the documentation of the repository of the Maple toolbox ([GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)).
 
 ### Functions
 
@@ -78,6 +82,7 @@ Using the database:
 * `hybroblib_create_robot_class.m`: create an instance of a Matlab class for a robot, which then allows further computations with the robot model
 * `hybroblib_create_template_functions.m`: create function files from templates that do not directly need symbolic computations (e.g. gradient-based inverse kinematics).
 * `hybroblib_update_template_functions.m`: Update the template functions to the newest version. They are generated once and are not refreshed afterwards, so an interface change in the robotics repository stays unnoticed until the compiled function rejects the call. The version stated in the template is the reference; an outdated file is regenerated and recompiled.
+* `hybroblib_systems_list.m`: list of the systems in the database
 
 ### Overview files
 
@@ -87,7 +92,7 @@ All information of the robot library is stored in csv files (separator: semicolo
 
 The file `systems/robotname/models.csv` contains possible robot parameters for the corresponding robot model.
 
-The table contains numerical values of the individual kinematics parameters from the variable `pkin` of the HybrDyn repository and further robot data such as joint limits and, where applicable, payload or mass.
+The table contains numerical values of the individual kinematics parameters from the variable `pkin` of the repository of the Maple toolbox and further robot data such as joint limits and, where applicable, payload or mass.
 
 ## List of robot models
 
@@ -280,6 +285,9 @@ This kinematics is used in the following real robot:
 
 * [Bejaoui2018_S749] A. Bejaoui: "Modellierung kinematischer Zwangsbedingungen für hybride serielle Roboter mit planaren Parallelmechanismen", 2018 (student thesis supervised by Moritz Schappler)
 * [Brünger2019_M832] A. Brünger: "Vergleich der Leistungsmerkmale und Modellierung von parallelen Robotern mit hybriden und seriellen Beinketten", 2019 (Master's thesis supervised by Moritz Schappler)
-* [KhalilBen1995] W. Khalil, F. Bennis: "Symbolic Calculation of the Base Inertial Parameters of Closed-Loop Robots", 1995
-* [SchapplerLilHad2019] Schappler, M. and Lilge, T. and Haddadin, S.: "Kinematics and Dynamics Model via Explicit Trigonometric Elimination of Kinematic Constraints for a Force Assistance Exoskeleton", 2019
+* [KhalilBen1995] Khalil, W., Bennis, F.: Symbolic Calculation of the Base Inertial Parameters of Closed-Loop Robots, The International Journal of Robotics Research 14(2) (1995), [doi:10.1177/027836499501400202](https://doi.org/10.1177/027836499501400202)
+* [SchapplerJobOrt2021] Schappler, M., Job, T.-D., Ortmaier, T.: A Maple Toolchain for Rigid Body Dynamics of Serial, Hybrid and Parallel Robots, Maple in Mathematics Education and Research (2021), [doi:10.1007/978-3-030-81698-8_23](https://doi.org/10.1007/978-3-030-81698-8_23)
+  * Code: [robsynth-paper_maple2020](https://github.com/SchapplM/robsynth-paper_maple2020)
+* [SchapplerLilHad2019] Schappler, M., Lilge, T., Haddadin, S.: Kinematics and Dynamics Model via Explicit Direct and Trigonometric Elimination of Kinematic Constraints, Proc. of the 15th IFToMM World Congress (2019), [doi:10.1007/978-3-030-20131-9_311](https://doi.org/10.1007/978-3-030-20131-9_311)
+  * Code: [robsynth-paper_iftommwc2019_dynamics_hybridrobots](https://github.com/SchapplM/robsynth-paper_iftommwc2019_dynamics_hybridrobots)
 * [Shan2019_S828] W. Shan: "Reduktion der Modellkomplexität von seriell-hybriden Palettierrobotern", 2019 (student thesis supervised by Moritz Schappler)
