@@ -1,286 +1,285 @@
-# Bibliothek hybrider Roboter
+# Library of hybrid robots
 
-Dieses Repo enthält eine Sammlung von Modellen hybrider Roboter (serielle Roboter mit parallelen Teilstrukturen bzw. sonstigen kinematischen Zwangsbedingungen).
-Die Modelle werden analytisch hergeleitet und liegen mit Kinematik und Dynamik in symbolischer Form und als Matlab-Code vor. Daher eignen sie sich für Vorsteuerungen und modellbasierte Regler in Echtzeit-Steuerungen (z.B. SPS oder Simulink).
+This repository contains a collection of models of hybrid robots (serial robots with parallel substructures or other kinematic constraints).
+The models are derived analytically and are available with kinematics and dynamics in symbolic form and as Matlab code. They are therefore suitable for feedforward control and model-based controllers in real-time control systems (e.g. PLC or Simulink).
 
 Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2018-04  
-(C) Institut für Mechatronische Systeme, Leibniz Universität Hannover
+(C) Institute of Mechatronic Systems, Leibniz University Hannover
 
 
-## Benutzung
+## Usage
 
-Für die Benutzung des Repos muss mit dem Skript `hybroblib_path_init.m` aus dem Hauptordner die Pfadinitialisierung durchgeführt werden.
-Anschließend können die einzelnen abgespeicherten Modelle mit Hilfe der Testskripte in den jeweiligen Ordnern geprüft werden.
-Der Matlab-Code für Kinematik und Dynamik kann entweder direkt in einer Simulink-basierten Vorsteuerung/Regelung für die Roboter eingesetzt werden oder automatisch in SPS-Code übersetzt werden.
+To use this repository, the path has to be initialized with the script `hybroblib_path_init.m` from the root folder.
+The individual stored models can then be checked with the test scripts in the respective folders.
+The Matlab code for kinematics and dynamics can either be used directly in a Simulink-based feedforward/feedback control of the robots or be translated automatically to PLC code.
 
-### Abhängigkeiten
+### Dependencies
 
-Die Matlab-Testskripte der Robotermodelle setzen folgende Toolboxen mit initialisiertem Pfad voraus:
+The Matlab test scripts of the robot models require the following toolboxes, whose path has to be initialized in Matlab (in this order):
 
-* Trajektorien-Toolbox: [github](https://github.com/SchapplM/robotics-dep-traj), [Uni Hannover intern](https://gitlab.projekt.uni-hannover.de/imes-material/trajektorien-toolbox)
-* Robotik-Toolbox: [github](https://github.com/SchapplM/robotics-toolbox), [Uni Hannover intern](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox) 
-* Matlab-Toolbox: [github](https://github.com/SchapplM/matlab_toolbox), [Uni Hannover intern](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-toolbox)
-* Externe Abhängigkeiten: [github](https://github.com/SchapplM/robotics-dep-ext), [Uni Hannover intern](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-ext)
-* Geometrie-Toolbox: [github](https://github.com/SchapplM/robotics-dep-geometry), [Uni Hannover intern](https://gitlab.projekt.uni-hannover.de/imes-material/geometrie-toolbox)
+* Matlab toolbox: [GitHub](https://github.com/SchapplM/matlab_toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-toolbox)
+* External dependencies: [GitHub](https://github.com/SchapplM/robotics-dep-ext), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-ext)
+* Geometry toolbox: [GitHub](https://github.com/SchapplM/robotics-dep-geometry), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/geometrie-toolbox)
+* Trajectory toolbox: [GitHub](https://github.com/SchapplM/robotics-dep-traj), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/trajektorien-toolbox)
+* Robotics toolbox: [GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox) 
 
-Zur Generierung der Modelle mit Maple sind folgende Schritte notwendig
-* Einrichtung der Modellgenerierungs-Toolbox: [github](https://github.com/SchapplM/robsynth-modelgen), [Uni Hannover intern](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
-* Erstellung der Pfad-Definition in der Datei `hybrdyn_repo_path` (ohne Endung) gemäß Hinweisen in `hybrdyn_repo_path.template`
-* Die Generierung ist unter Linux einfacher, der Ablauf ist aber auch mit einer Bash unter Windows möglich (z.B. Windows-Linux-Subsystem).
+The following steps are necessary to generate the models with Maple:
+* Set up the model-generation toolbox: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
+* Create the path definition in the file `hybrdyn_repo_path` (without ending) following the hints in `hybrdyn_repo_path.template`
+* The generation is easier on Linux, but the procedure is also possible with a Bash on Windows (e.g. Windows Subsystem for Linux).
 
-Hinweis: Der symbolisch generierte Code selbst ist ohne Abhängigkeiten ausführbar.
+Note: the symbolically generated code itself can be run without dependencies.
 
-## Aufbau
+## Structure
 
-Im Ordner `systems` befinden sich Unterordner für Systemmodelle verschiedener Roboter:
+The folder `systems` contains subfolders with system models of different robots:
 
 * systems/fourbar1
 * systems/palh1m1
 * systems/palh2m1
 * ...
 
-Für jeden der Roboter gibt es unterschiedliche Implementierungen der kinematischen Zwangsbedingungen in einem weiteren Unterordner. Die Art der Implementierung ist dem Roboternamen als Kürzel angehängt:
+For each of the robots there are different implementations of the kinematic constraints in a further subfolder. The kind of implementation is appended to the robot name as an abbreviation:
 
-* ...IC (Herleitung der Dynamik durch implizite Zwangsbedingungsgleichungen und Projektion der vollständigen Dynamik auf die Minimalkoordinaten, "Implicit Constraints")
-* ...TE (Herleitung der Dynamik in Minimalkoordinaten durch trigonometrische Elimination der abhängigen (passiven) Gelenkwinkel in der Lagrange-Funktion)
-* ...DE1 (Herleitung der Dynamik in Minimalkoordinaten durch direkte Elimination der abhängigen Koordinaten)
-* ...DE2 (Herleitung wie in DE1, die Minimalkoordinaten werden aber erst substituiert, nachdem trigonometrische Additionstheoreme für parallele Drehachsen angewendet wurden)
+* ...IC (derivation of the dynamics with implicit constraint equations and projection of the full dynamics onto the minimal coordinates, "implicit constraints")
+* ...TE (derivation of the dynamics in minimal coordinates by trigonometric elimination of the dependent (passive) joint angles in the Lagrangian)
+* ...DE1 (derivation of the dynamics in minimal coordinates by direct elimination of the dependent coordinates)
+* ...DE2 (derivation as in DE1, but the minimal coordinates are only substituted after trigonometric addition theorems have been applied for parallel rotation axes)
 
-Die Ansätze werden in [SchapplerLilHad2019](#quellen) und in der Dokumentation des [HybrDyn-Repos](https://github.com/SchapplM/robsynth-modelgen) beschrieben. Grundsätzlich wird die Dynamik mit der Lagrange'schen Gleichung 2. Art hergeleitet.
+The approaches are described in [SchapplerLilHad2019](#quellen) and in the documentation of the HybrDyn repository ([GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)). The dynamics is generally derived with the Lagrange equations of the second kind.
 
-### Test-Funktionen
+### Test functions
 
-Die jeweiligen Ordner der Roboter enthalten Testskripte mit Beispiel-Aufrufen und Visualisierungen.
-Das Skript `hybroblib_test_all_models.m` ruft alle Testfunktionen nacheinander auf und dient zum Gesamt-Test dieses Repos.
+The folders of the robots contain test scripts with example calls and visualizations.
+The script `hybroblib_test_all_models.m` calls all test functions one after the other and serves as an overall test of this repository.
 
-### Code-Generierung
+### Code generation
 
-Die komplette Code-Generierung für alle Roboter wird durch `hybroblib_codegen_all_models.sh` gestartet. Durch Modifikation dort ist die Auswahl eines einzelnen Roboters möglich.
+The complete code generation for all robots is started with `hybroblib_codegen_all_models.sh`. A single robot can be selected by modifying this script.
 
-Für jedes Robotermodell gibt es den Unterordner `codegen` mit manuell erstellten Definitionen und Herleitungen der kinematischen Zwangsbedingungen. Für jeden Roboter gibt es die Bash-Skripte
-* `prepare_maple_repo.sh` zum Kopieren der Definitionsdateien in die Toolbox `HybrDyn`,
-* `generate_maple_code.sh` zum Erzeugen des Codes in der HybrDyn-Toolbox für alle Implementierungen,
-* `copy_generated_code.sh` zum Zurückkopieren des generierten Codes in diese Datenbank.
+For each robot model there is a subfolder `codegen` with manually created definitions and derivations of the kinematic constraints. For each robot there are the Bash scripts
+* `prepare_maple_repo.sh` for copying the definition files to the toolbox `HybrDyn`,
+* `generate_maple_code.sh` for generating the code in the HybrDyn toolbox for all implementations,
+* `copy_generated_code.sh` for copying the generated code back to this database.
 
-Die Code-Generierung muss nur bei Modelländerung oder -erstellung durchgeführt werden, da die fertigen Matlab-Funktionen in dieses Repo eingecheckt werden.
+The code only has to be generated when a model is changed or created, because the resulting Matlab functions are checked in to this repository.
 
-Für jeden Roboter ist eine Datei `...kinematic_parameter_values.m` und `...kinematic_constraints_matlab.m` abgelegt. Diese dienen nur dazu, im HybrDyn-Repo die Testfunktionen automatisch ausführen zu können.
+For each robot, a file `...kinematic_parameter_values.m` and `...kinematic_constraints_matlab.m` is stored. They only serve to run the test functions in the HybrDyn repository automatically.
 
-Es gibt für jeden Roboter zwei Definitionsdateien `robot_env_...` mit Endung OL ("Open Loop", ohne kinematische Zwangsbedingungen) und CL ("Closed Loop", mit eingesetzten Minimalkoordinaten für die Eliminierung der Zwangsbedingungen). Diese Dateien werden durch das Kopierskript `prepare_maple_repo.sh` an die konkreten Implementierungen angepasst, damit die Informationen nur an einer Stelle gespeichert sind.
-Die Definitionsdatei mit Endung IC ("Implicit Constraints") generiert die Dynamik der geschlossenen Struktur aus der offenen Struktur mit den implizit definierten kinematischen Zwangsbedingungen.
+For each robot there are two definition files `robot_env_...` with the ending OL ("open loop", without kinematic constraints) and CL ("closed loop", with inserted minimal coordinates for eliminating the constraints). The copy script `prepare_maple_repo.sh` adapts these files to the specific implementations, so that the information is stored in only one place.
+The definition file with the ending IC ("implicit constraints") generates the dynamics of the closed structure from the open structure with the implicitly defined kinematic constraints.
 
-Die Maple-Arbeitsblätter `...TE_kinematic_constraints.mw`, `...DE_kinematic_constraints.mw` und `...IC_kinematic_constraints_implicit.mw` enthalten Definitionen der jeweiligen kinematischen Zwangsbedingungen. Die gleichnamigen Dateien mit Endung `.mpl` enthalten den Kopie des Codes (in Maple exportiert) und werden in das HybrDyn-Repo kopiert. Zum Aufbau der Dateien sei auf die Dokumentation des [HybrDyn-Repos](https://github.com/SchapplM/robsynth-modelgen) verwiesen.
+The Maple worksheets `...TE_kinematic_constraints.mw`, `...DE_kinematic_constraints.mw` and `...IC_kinematic_constraints_implicit.mw` contain definitions of the respective kinematic constraints. The files of the same name with the ending `.mpl` contain a copy of the code (exported in Maple) and are copied to the HybrDyn repository. For the structure of the files, see the documentation of the HybrDyn repository ([GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)).
 
-### Funktionen
+### Functions
 
-Benutzung der Datenbank:
+Using the database:
 
-* `hybroblib_create_robot_class.m`: Instanz einer Matlab-Klasse für einen Roboter erstellen, damit sind dann weitere Berechnungen mit dem Modell des Roboters möglich
-* `hybroblib_create_template_functions.m`: Funktionsdateien aus Vorlagen erstellen, für die nicht direkt symbolische Berechnungen notwendig sind (z.B. gradientenbasierte inverse Kinematik).
+* `hybroblib_create_robot_class.m`: create an instance of a Matlab class for a robot, which then allows further computations with the robot model
+* `hybroblib_create_template_functions.m`: create function files from templates that do not directly need symbolic computations (e.g. gradient-based inverse kinematics).
 * `hybroblib_update_template_functions.m`: Update the template functions to the newest version. They are generated once and are not refreshed afterwards, so an interface change in the robotics repository stays unnoticed until the compiled function rejects the call. The version stated in the template is the reference; an outdated file is regenerated and recompiled.
 
-### Übersichtsdateien
+### Overview files
 
-Alle Informationen der Roboterbibliothek liegen in csv-Dateien (Trennzeichen: Semikolon) vor. Dadurch ist eine automatische Verarbeitung und eine Versionsverwaltung möglich.
+All information of the robot library is stored in csv files (separator: semicolon). This allows automatic processing and version control.
 
-#### Liste der Roboterparameter für ein Robotermodell
+#### List of robot parameters for one robot model
 
-Die Datei `systems/Robotername/models.csv` enthält mögliche Roboterparameter für das entsprechende Robotermodell.
+The file `systems/robotname/models.csv` contains possible robot parameters for the corresponding robot model.
 
-Die Tabelle enthält Zahlenwerte für die einzelnen Kinematik-Parameter aus der Variable `pkin` des HybrDyn-Repos sowie weitere Roboterdaten wie Gelenkwinkelgrenzen und ggf. Traglast oder Masse.
+The table contains numerical values of the individual kinematics parameters from the variable `pkin` of the HybrDyn repository and further robot data such as joint limits and, where applicable, payload or mass.
 
-## Liste der Robotermodelle
+## List of robot models
 
-### Übersicht
+### Overview
 
-Folgende Roboter und Mechanismen wurden bisher erfolgreich getestet:
+The following robots and mechanisms have been tested successfully so far:
 
-| Roboter | Name des Ordners | Art des Tests | Implementierte Methoden |
+| Robot | Folder name | Kind of test | Implemented methods |
 | ---     | ---              | ---           | ---                     |
-| [Viergelenkkette aus Drehgelenken](#system_fourbar1) | fourbar1 | Plausibilität/Visualisierung, Abgleich Expl/Impl | TE, DE, IC |
-| [Parallelogramm](#system_fourbar2) | fourbar2 | Abgleich über palh3m2 | TE, DE, IC |
-| [Viergelenkkette mit Schubgelenk](#system_fourbarpris) | fourbarpris | Plausibilität/Visualisierung, Abgleich Expl/Impl | TE, DE, IC |
-| [Drehbar aufgerichtete Viergelenkkette](#system_fourbar1turn) | fourbar1turn | Validierung SA Shan | TE, DE, IC |
-| [Fünfgelenkkette](#system_fivebar1) | fivebar1 | Plausibilität/Visualisierung/Abgleich über picker2Dm1 | TE, DE, IC |
-| [2T0R-Palettierroboter](#system_picker2D) (2 Parallelogramme, 1 Fünfgelenkkette) | picker2Dm1, picker2Dm2 | Plausibilität/Visualisierung | TE, DE, IC |
-| [3T1R-Palettierroboter](#system_palh1) (3 Parallelogramme) | palh1m1, palh1m2 | Plausibilität/Visualisierung, Kinematik | TE, DE, IC |
-| [3T1R-Palettierroboter](#system_palh2) (serielles Ersatzmodell) | palh2m1, palh2m2 | Kinematik, Abgleich Implementierungen DE | Elim.+IC |
-| [3T1R-Palettierroboter](#system_palh3) (2 Parallelogramme) | palh3m1, palh3m2 | Plausibilität | TE, DE, IC |
-| [Planare Hybrid-PKM-Beinkette](#system_hybBK) (Parallelogramm-Fünfgelenkkette) | hybBKplanar | MA Brünger | TE |
-| [Räumliche Hybrid-PKM-Beinkette](#system_hybBK) (Parallelogramm-Fünfgelenkkette) | hybBKspatial | MA Brünger | TE |
+| [Four-bar linkage with revolute joints](#system_fourbar1) | fourbar1 | Plausibility/visualization, comparison expl./impl. | TE, DE, IC |
+| [Parallelogram](#system_fourbar2) | fourbar2 | Comparison via palh3m2 | TE, DE, IC |
+| [Four-bar linkage with prismatic joint](#system_fourbarpris) | fourbarpris | Plausibility/visualization, comparison expl./impl. | TE, DE, IC |
+| [Upright turning four-bar linkage](#system_fourbar1turn) | fourbar1turn | Validation in student thesis Shan | TE, DE, IC |
+| [Five-bar linkage](#system_fivebar1) | fivebar1 | Plausibility/visualization/comparison via picker2Dm1 | TE, DE, IC |
+| [2T0R palletizing robot](#system_picker2D) (2 parallelograms, 1 five-bar linkage) | picker2Dm1, picker2Dm2 | Plausibility/visualization | TE, DE, IC |
+| [3T1R palletizing robot](#system_palh1) (3 parallelograms) | palh1m1, palh1m2 | Plausibility/visualization, kinematics | TE, DE, IC |
+| [3T1R palletizing robot](#system_palh2) (equivalent serial model) | palh2m1, palh2m2 | Kinematics, comparison of the DE implementations | Elim.+IC |
+| [3T1R palletizing robot](#system_palh3) (2 parallelograms) | palh3m1, palh3m2 | Plausibility | TE, DE, IC |
+| [Planar hybrid PKM leg chain](#system_hybBK) (parallelogram five-bar linkage) | hybBKplanar | Master's thesis Brünger | TE |
+| [Spatial hybrid PKM leg chain](#system_hybBK) (parallelogram five-bar linkage) | hybBKspatial | Master's thesis Brünger | TE |
 
-### Viergelenkkette mit Drehgelenken <a name="system_fourbar1"></a> 
+### Four-bar linkage with revolute joints <a name="system_fourbar1"></a> 
 
-Die Viergelenkkette (mit Drehgelenken) dient als allgemeines Beispiel und als Komponente komplexerer Roboter.
+The four-bar linkage (with revolute joints) serves as a general example and as a component of more complex robots.
 
-| Viergelenkkette |  |
+| Four-bar linkage |  |
 | ---     | --- |
-| Modell-Name | fourbar1 |
-| Minimalkoordinaten / Freiheitsgrad | 1 |
-| Anzahl geschlossener Ketten | 1 |
+| Model name | fourbar1 |
+| Minimal coordinates / degree of freedom | 1 |
+| Number of closed loops | 1 |
 
-### Parallelogramm <a name="system_fourbar2"></a> 
+### Parallelogram <a name="system_fourbar2"></a> 
 
-Das Parallelogramm dient als allgemeines Beispiel und als Komponente komplexerer Roboter.
+The parallelogram serves as a general example and as a component of more complex robots.
 
-| Parallelogramm |  |
+| Parallelogram |  |
 | ---     | ---  |
-| Modell-Name | fourbar2 |
-| Minimalkoordinaten / Freiheitsgrad | 1 |
-| Anzahl geschlossener Ketten | 1 |
+| Model name | fourbar2 |
+| Minimal coordinates / degree of freedom | 1 |
+| Number of closed loops | 1 |
 
-### Viergelenkkette mit Schubgelenk <a name="system_fourbarpris"></a> 
+### Four-bar linkage with prismatic joint <a name="system_fourbarpris"></a> 
 
-Diese Viergelenkkette (mit einem Schubgelenk) dient als Komponente komplexerer Roboter. Es handelt sich bei dem Mechanismus nicht um eine allgemeine Schubkurbel, da das feststehende Glied zwischen den Drehgelenken liegt.
+This four-bar linkage (with one prismatic joint) serves as a component of more complex robots. The mechanism is not a general slider-crank, because the fixed link lies between the revolute joints.
 
-| Viergelenkkette |  |
+| Four-bar linkage |  |
 | ---     | ---  |
-| Modell-Name | fourbarpris |
-| Minimalkoordinaten / Freiheitsgrad | 1 |
-| Anzahl geschlossener Ketten | 1 |
+| Model name | fourbarpris |
+| Minimal coordinates / degree of freedom | 1 |
+| Number of closed loops | 1 |
 
-### Fünfgelenkkette mit Drehgelenken <a name="system_fivebar1"></a> 
+### Five-bar linkage with revolute joints <a name="system_fivebar1"></a> 
 
-Die Fünfgelenkkette (mit Drehgelenken) dient als allgemeines Beispiel und als Komponente komplexerer Roboter. Die symbolische Lösung ist noch sehr rechenaufwändig und damit auch die daraus berechneten Roboter.
+The five-bar linkage (with revolute joints) serves as a general example and as a component of more complex robots. The symbolic solution is still computationally very expensive, and so are the robots computed from it.
 
-| Fünfgelenkkette |  |
+| Five-bar linkage |  |
 | ---     | ---  |
-| Modell-Name | fivebar1 |
-| Minimalkoordinaten / Freiheitsgrad | 2 |
-| Anzahl geschlossener Ketten | 1 |
+| Model name | fivebar1 |
+| Minimal coordinates / degree of freedom | 2 |
+| Number of closed loops | 1 |
 
 
-### Drehbar aufgerichtete Viergelenkkette <a name="system_fourbar1turn"></a> 
+### Upright turning four-bar linkage <a name="system_fourbar1turn"></a> 
 
-Die allgemeine Viergelenkkette wird senkrecht mit einem zusätzlichen Drehgelenk aufgestellt. Dieses Modell dient zum Testen kinematischer Zwangsbedingungen des Teils eines räumlichen Palettierroboters.
+The general four-bar linkage is set upright by an additional revolute joint. This model serves to test the kinematic constraints of a part of a spatial palletizing robot.
 
-| Drehbar aufgerichtete Viergelenkkette |  |
+| Upright turning four-bar linkage |  |
 | ---     | ---  |
-| Modell-Name | fourbar1turn |
-| Minimalkoordinaten / Freiheitsgrad | 2 |
-| Anzahl geschlossener Ketten | 1 |
+| Model name | fourbar1turn |
+| Minimal coordinates / degree of freedom | 2 |
+| Number of closed loops | 1 |
 
 
-### Planarer Palettierroboter <a name="system_picker2D"></a> 
+### Planar palletizing robot <a name="system_picker2D"></a> 
 
-Dieser planare Palettierroboter ("Picker") hat zwei kartesische FG mit fester Orientierung.
+This planar palletizing robot ("picker") has two Cartesian DoF with fixed orientation.
 
-| 2T0R-Palettierer |  | Anmerkung |
+| 2T0R palletizer |  | Remark |
 | ---     | ---  | ---  |
-| Modell-Name | picker2Dm1 | Basierend auf allgemeiner Viergelenkkette `fourbar1` |
-| Modell-Name | picker2Dm2 | Basierend auf Parallelogramm `fourbar2` |
-| Minimalkoordinaten / Freiheitsgrad | 2 |
-| Anzahl geschlossener Ketten | 3 | 2 Parallelogramme, 1 Fünfgelenkkette |
-| Endeffektor-FG | 2 | nur translatorisch in der Ebene |
+| Model name | picker2Dm1 | Based on the general four-bar linkage `fourbar1` |
+| Model name | picker2Dm2 | Based on the parallelogram `fourbar2` |
+| Minimal coordinates / degree of freedom | 2 |
+| Number of closed loops | 3 | 2 parallelograms, 1 five-bar linkage |
+| End-effector DoF | 2 | only translational in the plane |
 
-Diese Kinematik wird u.a. in den folgenden realen Robotern eingesetzt:
+This kinematics is used, among others, in the following real robots:
 
 * [Codian D2](https://www.codian-robotics.com/de/roboter/d2-roboter/)
 * [TrioWin TDR2040](http://en.triowin.com/tdr-series2-axisparallelrobot-15268685491267769.html)
 
-### Palettierroboter mit drei Parallelogrammen <a name="system_palh1"></a> 
+### Palletizing robot with three parallelograms <a name="system_palh1"></a> 
 
-Dieser Palettierroboter hat vier kartesische FG (drei Translationen, eine Rotation um die Hochachse). Die Konstruktion mit drei Parallelogrammen wird überwiegend im Bereich großer Traglasten eingesetzt.
+This palletizing robot has four Cartesian DoF (three translations, one rotation about the vertical axis). The design with three parallelograms is mainly used for large payloads.
 
-| 3T1R-Palettierer |  | Anmerkung |
+| 3T1R palletizer |  | Remark |
 | ---     | --- | --- |
-| Modell-Name | palh1m1 | Basierend auf allgemeiner Viergelenkkette `fourbar1` |
-| Modell-Name | palh1m2 | Basierend auf Parallelogramm `fourbar2` |
-| Minimalkoordinaten / Freiheitsgrad | 4 |
-| Anzahl geschlossener Ketten | 3 | 3 Parallelogramme |
-| Antriebe | 4 | Durch das dritte Parallelogramm wird ein Antrieb nach unten gesetzt |
-| Endeffektor-FG | 4 | drei translatorisch, 1 rotatorisch |
+| Model name | palh1m1 | Based on the general four-bar linkage `fourbar1` |
+| Model name | palh1m2 | Based on the parallelogram `fourbar2` |
+| Minimal coordinates / degree of freedom | 4 |
+| Number of closed loops | 3 | 3 parallelograms |
+| Drives | 4 | The third parallelogram moves one drive downwards |
+| End-effector DoF | 4 | three translational, 1 rotational |
 
-Diese Kinematik wird u.a. in den folgenden realen Robotern eingesetzt:
+This kinematics is used, among others, in the following real robots:
 
-* [Yaskawa MPL 800](https://www.yaskawa.eu.com/products/robots/palletizing/productdetail/product/mpl800ii_744) und [MPL500](https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/mpl-series)
+* [Yaskawa MPL 800](https://www.yaskawa.eu.com/products/robots/palletizing/productdetail/product/mpl800ii_744) and [MPL500](https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/mpl-series)
 
-### Palettierroboter mit zwei Parallelogrammen <a name="system_palh3"></a> 
+### Palletizing robot with two parallelograms <a name="system_palh3"></a> 
 
-Dieser Palettierroboter hat vier kartesische FG (drei Translationen, eine Rotation um die Hochachse). Die Konstruktion mit zwei Parallelogrammen wird überwiegend im mittleren Traglastbereich eingesetzt.
+This palletizing robot has four Cartesian DoF (three translations, one rotation about the vertical axis). The design with two parallelograms is mainly used in the medium payload range.
 
-| 3T1R-Palettierer |  | Anmerkung |
+| 3T1R palletizer |  | Remark |
 | ---     | --- | --- |
-| Modell-Name | palh3m1 | Basierend auf allgemeiner Viergelenkkette `fourbar1` |
-| Modell-Name | palh3m2 | Basierend auf Parallelogramm `fourbar2` |
-| Minimalkoordinaten / Freiheitsgrad | 4 |
-| Anzahl geschlossener Ketten | 2 | 2 Parallelogramme |
-| Antriebe | 4 |  |
-| Endeffektor-FG | 4 | drei translatorisch, 1 rotatorisch |
+| Model name | palh3m1 | Based on the general four-bar linkage `fourbar1` |
+| Model name | palh3m2 | Based on the parallelogram `fourbar2` |
+| Minimal coordinates / degree of freedom | 4 |
+| Number of closed loops | 2 | 2 parallelograms |
+| Drives | 4 |  |
+| End-effector DoF | 4 | three translational, 1 rotational |
 
-Diese Kinematik wird u.a. in den folgenden realen Robotern eingesetzt:
+This kinematics is used, among others, in the following real robots:
 
 * [KUKA KR700 PA](https://www.kuka.com/de-de/produkte-leistungen/robotersysteme/industrieroboter/kr-700-pa)
 
-### Ersatzmodelle für Palettierroboter <a name="system_palh2"></a> 
+### Equivalent models for palletizing robots <a name="system_palh2"></a> 
 
-Für Palettierroboter ohne parallele Zwangsführung durch Parallelogramme existiert eine mathematisch kinematische Zwangsbedingung zwischen den fünf Gelenkwinkeln der Antriebsachsen, damit die Endeffektor-FG auf vier beschränkt bleiben.
+For palletizing robots without parallel guidance by parallelograms, there is a mathematical kinematic constraint between the five joint angles of the drive axes, so that the end-effector DoF remain limited to four.
 
-Durch diese Annahme lassen sich auch Ersatzmodelle für die komplexeren Palettierroboter mit Parallelogrammen definieren.
+This assumption also allows defining equivalent models for the more complex palletizing robots with parallelograms.
 
-| 3T1R-Palettierer |  | Anmerkung |
+| 3T1R palletizer |  | Remark |
 | ---     | --- | --- |
-| Modell-Name | palh2m1 | Direkte Einsetzung eines Gelenkwinkels als abhängig |
-| Modell-Name | palh2m2 | Mit Zusätzlichem Gelenk |
-| Minimalkoordinaten / Freiheitsgrad | 4 |
-| Anzahl Gelenke | 5 bzw. 6 | |
-| Anzahl geschlossener Ketten | 0 |  |
-| Zusätzliche kinematische Zwangsbed. | ja |  |
-| Endeffektor-FG | 4 | drei translatorisch, 1 rotatorisch (mathematisch) |
+| Model name | palh2m1 | Direct insertion of one joint angle as dependent |
+| Model name | palh2m2 | With additional joint |
+| Minimal coordinates / degree of freedom | 4 |
+| Number of joints | 5 or 6 | |
+| Number of closed loops | 0 |  |
+| Additional kinematic constraints | yes |  |
+| End-effector DoF | 4 | three translational, 1 rotational (mathematically) |
 
-Diese Ersatzmodelle werden in folgendem Testskript gegen die vollständigen Modelle validiert: `test/palletizer_mdlcomp.m`
+These equivalent models are validated against the full models in the following test script: `test/palletizer_mdlcomp.m`
 
-### Beinkette für Hybrid-PKM <a name="system_hybBK"></a> 
+### Leg chain for hybrid PKM <a name="system_hybBK"></a> 
 
-Für PKM mit Beinketten, die ihrerseits aus seriell-hybriden Kinematiken bestehen, gibt es zwei Modelle:
+For PKM with leg chains that themselves consist of serial-hybrid kinematics, there are two models:
 
-| Hybrid-PKM Beinketten |  | Anmerkung |
+| Hybrid PKM leg chains |  | Remark |
 | ---     | --- | --- |
-| Modell-Name | hybBKplanar | Planare Beinkette |
-| Modell-Name | hybBKspatial | Räumliche Beinkette |
-| Anzahl geschlossener Ketten | 1 |  |
-| Minimalkoordinaten / Freiheitsgrad | 3 bzw. 6 |  |
-| Endeffektor-FG | 3 bzw. 6 |  |
+| Model name | hybBKplanar | Planar leg chain |
+| Model name | hybBKspatial | Spatial leg chain |
+| Number of closed loops | 1 |  |
+| Minimal coordinates / degree of freedom | 3 or 6 |  |
+| End-effector DoF | 3 or 6 |  |
 
-Die Beinketten eignen sich zum Aufbau einer planaren PKM (2T1R) oder einer räumlichen PKM (3T3R). Die Beinketten basieren jeweils auf einer Fünfgelenkkette mit einem zusätzlichen Plattform-Koppelgelenk. Für Details siehe [MA Brünger](#quellen).
-Die PKM sind als Beispiel-Testskripte im [Robotik-Toolbox-Repo](https://github.com/SchapplM/robotics-toolbox) unter `examples_tests/ParRob` abgelegt.
+The leg chains are suitable for building a planar PKM (2T1R) or a spatial PKM (3T3R). Each leg chain is based on a five-bar linkage with an additional platform coupling joint. For details see [Master's thesis Brünger](#quellen).
+The PKM are available as example test scripts in the robotics toolbox repository ([GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox)) in `examples_tests/ParRob`.
 
-### Palettierroboter mit einer geschlossenen Kette und Schubgelenk <a name="system_palh4"></a> 
+### Palletizing robot with one closed loop and prismatic joint <a name="system_palh4"></a> 
 
-Dieser Palettierroboter stammt aus einem Beispiel von Khalil und Bennis ([KhalilBen1995](#quellen), Fig. 4, Beispiel 1). 
-Dieses Modell ist noch unfertig und die Kinematik ist noch nicht richtig implementiert.
+This palletizing robot is taken from an example by Khalil and Bennis ([KhalilBen1995](#quellen), Fig. 4, example 1). 
+This model is still unfinished and the kinematics is not yet implemented correctly.
 
-| Palettierroboter |  | Anmerkung |
+| Palletizing robot |  | Remark |
 | ---     | --- | --- |
-| Modell-Name | palh4m1 | Modellierung noch falsch|
-| Anzahl geschlossener Ketten | 1 |  |
-| Minimalkoordinaten / Freiheitsgrad | 5 |  |
-| Antriebe | 5 |  |
-| Endeffektor-FG | 4 | drei translatorisch, 1 rotatorisch (mathematisch) |
+| Model name | palh4m1 | Model still wrong |
+| Number of closed loops | 1 |  |
+| Minimal coordinates / degree of freedom | 5 |  |
+| Drives | 5 |  |
+| End-effector DoF | 4 | three translational, 1 rotational (mathematically) |
 
 
-### Schwerlastroboter mit zwei geschlossenen Ketten <a name="system_mg10hl"></a> 
+### Heavy-payload robot with two closed loops <a name="system_mg10hl"></a> 
 
-Durch zusätzliche geschlossene Ketten wird die Kraftübertragung der Antriebe für einen Schwerlastroboter verbessert.
-Dieses Modell ist noch unfertig und die Kinematik ist noch nicht richtig implementiert.
+Additional closed loops improve the force transmission of the drives of a heavy-payload robot.
+This model is still unfinished and the kinematics is not yet implemented correctly.
 
-| Schwerlastroboter |  | Anmerkung |
+| Heavy-payload robot |  | Remark |
 | ---     | --- | --- |
-| Modell-Name | mg10hl | Modellierung noch falsch|
-| Minimalkoordinaten / Freiheitsgrad | 6 |  |
-| Anzahl geschlossener Ketten | 2 | eine Viergelenkkette mit Drehgelenken und eine mit Schubgelenk |
-| Antriebe | 6 |  |
-| Endeffektor-FG | 6 |  |
+| Model name | mg10hl | Model still wrong |
+| Minimal coordinates / degree of freedom | 6 |  |
+| Number of closed loops | 2 | one four-bar linkage with revolute joints and one with a prismatic joint |
+| Drives | 6 |  |
+| End-effector DoF | 6 |  |
 
-Diese Kinematik wird in dem folgenden realen Roboter eingesetzt:
+This kinematics is used in the following real robot:
 
 * [Kawasaki MG10HL](https://robotics.kawasaki.com/de1/products/robots/extra-large-payloads/MG10HL/)
 
-## Quellen <a name="quellen"></a> 
+## References <a name="quellen"></a> 
 
-* [Bejaoui2018_S749] A. Bejaoui: "Modellierung kinematischer Zwangsbedingungen für hybride serielle Roboter mit planaren Parallelmechanismen", 2018 (Studienarbeit bei Moritz Schappler)
-* [Brünger2019_M832] A. Brünger: "Vergleich der Leistungsmerkmale und Modellierung von parallelen Robotern mit hybriden und seriellen Beinketten", 2019 (Masterarbeit bei Moritz Schappler)
+* [Bejaoui2018_S749] A. Bejaoui: "Modellierung kinematischer Zwangsbedingungen für hybride serielle Roboter mit planaren Parallelmechanismen", 2018 (student thesis supervised by Moritz Schappler)
+* [Brünger2019_M832] A. Brünger: "Vergleich der Leistungsmerkmale und Modellierung von parallelen Robotern mit hybriden und seriellen Beinketten", 2019 (Master's thesis supervised by Moritz Schappler)
 * [KhalilBen1995] W. Khalil, F. Bennis: "Symbolic Calculation of the Base Inertial Parameters of Closed-Loop Robots", 1995
 * [SchapplerLilHad2019] Schappler, M. and Lilge, T. and Haddadin, S.: "Kinematics and Dynamics Model via Explicit Trigonometric Elimination of Kinematic Constraints for a Force Assistance Exoskeleton", 2019
-* [Shan2019_S828] W. Shan: "Reduktion der Modellkomplexität von seriell-hybriden Palettierrobotern", 2019 (Studienarbeit bei Moritz Schappler)
-
+* [Shan2019_S828] W. Shan: "Reduktion der Modellkomplexität von seriell-hybriden Palettierrobotern", 2019 (student thesis supervised by Moritz Schappler)
